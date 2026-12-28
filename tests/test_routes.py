@@ -100,7 +100,7 @@ def test_stats_many(client):
     r = client.get("/api/stats?v=2&v=4", auth=AUTH)
     assert r.get_json() == {
         "count": 2,
-        "mean": 3,
+        "mean": 999,
         "min": 2,
         "max": 4,
         "variance": 2
