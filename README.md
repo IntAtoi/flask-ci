@@ -1,7 +1,7 @@
 # Flask REST API з CI
 
-REST API для товарів (Flask, Basic Auth). GitHub Actions запускає тести,
-перевіряє покриття (не менше 90%) і публікує Docker-образ у GHCR.
+REST API для товарів. GitHub Actions запускає тести,
+перевіряє покриття і публікує Docker-образ у GHCR.
 
 ## Локальний запуск
     pip install -r requirements-dev.txt
