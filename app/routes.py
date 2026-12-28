@@ -113,3 +113,27 @@ def delete_item(item_id):
         abort(404, description=f"Item with id {item_id} not found")
     del items[item_id]
     return jsonify({"result": True, "message": f"Item {item_id} deleted successfully"}), 200
+
+
+@bp.get("/api/stats")
+@auth.login_required
+def stats():
+    raw = request.args.getlist("v")
+    if not raw:
+        abort(400, description="No values")
+
+    try:
+        values = [float(v) for v in raw]
+    except ValueError:
+        abort(400, description="Invalid number")
+
+    count = len(values)
+    mean = sum(values) / count
+
+    if count > 1:
+        variance = sum((x - mean) ** 2 for x in values) / (count - 1)
+    else:
+        variance = 0.0
+
+    return jsonify(count=count, mean=mean, min=min(values),
+                   max=max(values), variance=variance)
