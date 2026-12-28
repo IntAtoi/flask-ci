@@ -5,5 +5,5 @@ REST API для товарів. GitHub Actions запускає тести,
 
 ## Локальний запуск
     pip install -r requirements-dev.txt
-    pytest --cov --cov-report=term-missing
-    flask --app app run
+    python -m pytest --cov --cov-report=term-missing
+    python -m flask --app app run
