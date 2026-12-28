@@ -81,3 +81,27 @@ def test_delete_item_not_found(client):
 # метод не дозволений
 def test_method_not_allowed(client):
     assert client.patch("/items", auth=AUTH).status_code == 405
+
+
+def test_stats_empty(client):
+    assert client.get("/api/stats", auth=AUTH).status_code == 400
+
+
+def test_stats_invalid(client):
+    assert client.get("/api/stats?v=x", auth=AUTH).status_code == 400
+
+
+def test_stats_one(client):
+    r = client.get("/api/stats?v=5", auth=AUTH)
+    assert r.get_json()["variance"] == 0
+
+
+def test_stats_many(client):
+    r = client.get("/api/stats?v=2&v=4", auth=AUTH)
+    assert r.get_json() == {
+        "count": 2,
+        "mean": 3,
+        "min": 2,
+        "max": 4,
+        "variance": 2
+    }
